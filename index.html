@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnyBot: Any Robot, Any Action in One Embodied World Model | Applied Intuition</title>
+<meta name="description" content="AnyBot is an action-conditioned embodied world model that simulates the actions of many robots, with explicit control over scene, action and robot identity.">
+<meta name="theme-color" content="#006CFA">
+<link rel="canonical" href="https://anybot-applied.github.io/">
+
+<link rel="icon" href="assets/brand/favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anybot-applied.github.io/">
+<meta property="og:image" content="https://anybot-applied.github.io/media/anybot-video.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="AnyBot: Any Robot, Any Action in One Embodied World Model">
+<meta property="og:description" content="AnyBot is an action-conditioned embodied world model that simulates the actions of many robots, with explicit control over scene, action and robot identity.">
+
+<!-- Enables JS-only progressive enhancements (scroll reveal, etc.) -->
+<script>document.documentElement.className += " js";</script>
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+
+<!-- ===================== Header ===================== -->
+<header class="site-header">
+  <div class="header-pill">
+    <a class="brand-mark" href="#top" aria-label="Back to top">
+      <span class="brand-word">AnyBot</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav">
+      <a href="#demo">Video</a>
+      <a href="#results">Results</a>
+      <a href="#transfer">Transfer</a>
+      <a href="#policy-learning">Policy learning</a>
+      <a href="#method">Method</a>
+      <a href="https://www.appliedintuition.com/research" target="_blank" rel="noopener">Research ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="title"><div class="wide">
+  <div class="hero-intro reveal">
+    <p class="eyebrow">Applied Intuition · Research</p>
+    <h1><span class="accent">AnyBot:</span> Any Robot, Any Action in One Embodied World Model</h1>
+    <p class="lead">An action-conditioned world model that simulates the actions of many robots, with explicit control over scene, action and robot identity.</p>
+    <div class="hero-meta">
+      <p class="byline"><span class="names">Yuelei&nbsp;Li<sup>1</sup>, Mengying&nbsp;Lin<sup>1</sup>, Yihan&nbsp;Hu<sup>1</sup>, Wei&nbsp;Zhan<sup>1,2</sup></span></p>
+      <p class="affil"><span><sup>1</sup> Applied Intuition</span> <span><sup>2</sup> University of California, Berkeley</span></p>
+      <div class="actions"><a class="btn btn-primary" href="#demo">Watch demo →</a><a class="btn" href="#results">Results</a><button class="btn" id="bibtex-btn" type="button">BibTeX</button><span class="btn btn-disabled" aria-disabled="true">Paper (on release)</span><span class="btn btn-disabled" aria-disabled="true">Code (on release)</span></div>
+    </div>
+  </div>
+</div></section>
+<section id="demo"><div class="wide">
+  <p class="eyebrow">Video · 2:50</p><h2>AnyBot in action</h2>
+  <div class="media-frame feature-film"><video controls playsinline loop preload="none" aria-label="AnyBot project video" poster="media/anybot-video.jpg" src="media/anybot-video.mp4"></video></div>
+</div></section>
+<section id="overview"><div class="wide">
+  <p class="eyebrow">Overview</p><h2>One world model for simulation, policy evaluation and policy learning</h2>
+  <div id="contributions" class="col-3"><div><h3>Multi-embodiment simulation</h3><p>A shared end-effector action interface lets one model simulate the actions of many robots.</p></div><div><h3>Policy evaluation</h3><p>Action-conditioned rollouts of recorded policies estimate their real-world success.</p></div><div><h3>Policy learning on new robots</h3><p>Demonstrations from one robot become training data for other robots.</p></div></div>
+  <figure class="figure diagram"><a class="figure-stage" href="assets/figures/teaser.jpg"><img loading="lazy" src="assets/figures/teaser.jpg" alt="Trained on real, simulated and cross-embodiment edited videos, AnyBot serves as a shared simulator across robots."></a></figure>
+</div></section>
+<section id="results"><div class="wide">
+  <p class="eyebrow" id="rollouts">Results · Rollout fidelity</p>
+  <h2>Action-conditioned rollouts across embodiments</h2>
+  <h3>One model, many robots</h3><p class="prose">The colored grippers visualize the end-effector actions that condition each rollout.</p>
+  <div id="rollout-grid" class="threeup"><div class="threeup-cell"><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Franka rollout" poster="media/rollouts/franka.jpg" src="media/rollouts/franka.mp4"></video></div><p class="threeup-cap">Franka</p></div>
+<div class="threeup-cell"><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="UR5 rollout" poster="media/rollouts/ur5.jpg" src="media/rollouts/ur5.mp4"></video></div><p class="threeup-cap">UR5</p></div>
+<div class="threeup-cell"><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="KUKA iiwa rollout" poster="media/rollouts/kuka-iiwa.jpg" src="media/rollouts/kuka-iiwa.mp4"></video></div><p class="threeup-cap">KUKA iiwa</p></div>
+<div class="threeup-cell"><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Flexiv Rizon 4 rollout" poster="media/rollouts/flexiv-rizon-4.jpg" src="media/rollouts/flexiv-rizon-4.mp4"></video></div><p class="threeup-cap">Flexiv Rizon 4</p></div>
+<div class="threeup-cell"><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="xArm 7 rollout" poster="media/rollouts/xarm-7.jpg" src="media/rollouts/xarm-7.mp4"></video></div><p class="threeup-cap">xArm 7</p></div>
+<div class="threeup-cell"><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="AgiBot G1 rollout" poster="media/rollouts/agibot-g1.jpg" src="media/rollouts/agibot-g1.mp4"></video></div><p class="threeup-cap">AgiBot G1</p></div>
+<div class="threeup-cell"><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Genie-1 rollout" poster="media/rollouts/genie-1.jpg" src="media/rollouts/genie-1.mp4"></video></div><p class="threeup-cap">Genie-1</p></div>
+<div class="threeup-cell"><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Lift-2 rollout" poster="media/rollouts/lift-2.jpg" src="media/rollouts/lift-2.mp4"></video></div><p class="threeup-cap">Lift-2</p></div>
+<div class="threeup-cell"><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Aloha-AgileX rollout" poster="media/rollouts/aloha-agilex.jpg" src="media/rollouts/aloha-agilex.mp4"></video></div><p class="threeup-cap">Aloha-AgileX</p></div>
+<div class="threeup-cell"><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Two Piper arms rollout" poster="media/rollouts/two-piper-arms.jpg" src="media/rollouts/two-piper-arms.mp4"></video></div><p class="threeup-cap">Two Piper arms</p></div></div>
+  <h3 id="later">When the robot enters later</h3><p class="prose">AnyBot specifies robot identity independently of the initial observation, so the target robot does not need to be visible in the first frame.</p>
+  <div class="clip-grid four-col" id="later-examples"><div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="AnyBot: Flexiv Rizon 4 enters the scene later" poster="media/enters-later/rizon4.jpg" src="media/enters-later/rizon4.mp4"></video></div><div class="panel-labels"><span class="is-ours"><img loading="lazy" src="media/references/enters-later-rizon4.png" alt="Flexiv Rizon 4 reference">AnyBot: Flexiv Rizon 4</span></div></div>
+<div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="AnyBot: Split Aloha enters the scene later" poster="media/enters-later/split-aloha.jpg" src="media/enters-later/split-aloha.mp4"></video></div><div class="panel-labels"><span class="is-ours"><img loading="lazy" src="media/references/enters-later-split-aloha.png" alt="Split Aloha reference">AnyBot: Split Aloha</span></div></div>
+<div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="AnyBot: Kinova Gen3 enters the scene later" poster="media/enters-later/gen3.jpg" src="media/enters-later/gen3.mp4"></video></div><div class="panel-labels"><span class="is-ours"><img loading="lazy" src="media/references/enters-later-gen3.png" alt="Kinova Gen3 reference">AnyBot: Kinova Gen3</span></div></div>
+<div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="AnyBot: xArm 7 enters the scene later" poster="media/enters-later/xarm7.jpg" src="media/enters-later/xarm7.mp4"></video></div><div class="panel-labels"><span class="is-ours"><img loading="lazy" src="media/references/enters-later-xarm7.png" alt="xArm 7 reference">AnyBot: xArm 7</span></div></div></div>
+  <h3>Comparison with other embodied world models</h3>
+  <div class="clip-grid is-wide" id="compares"><div class="clip-scroll"><div class="panel-labels"><span>Recorded video</span><span class="is-ours">AnyBot</span><span>OSCAR</span><span>VACE-Fun</span><span>DreamDojo-2B</span><span>DreamDojo-14B</span><span>CLAP</span></div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Four episodes: recorded video, AnyBot, OSCAR, VACE-Fun, DreamDojo-2B, DreamDojo-14B, CLAP" poster="media/comparisons/rollouts.jpg" src="media/comparisons/rollouts.mp4"></video></div></div></div>
+</div></section>
+<section id="policy-eval"><div class="wide">
+  <p class="eyebrow">Results · Policy evaluation</p><h2>Open-loop policy evaluation on RoboArena</h2>
+  <p class="prose">We roll out each policy’s recorded actions and judge task success on the generated videos. Among video world models, AnyBot’s success rates correlate most strongly with real-world outcomes and agree best with the RoboArena leaderboard.</p>
+  <div class="clip-grid two-col" id="ra-cards"><div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Put the food on the plate. Real robot and AnyBot, success" poster="media/policy-eval/success.jpg" src="media/policy-eval/success.mp4"></video></div><div class="panel-labels"><span>Real robot</span><span class="is-ours">AnyBot</span></div><p class="threeup-cap">Success in both the recording and the rollout</p></div>
+<div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Put the food on the plate. Real robot and AnyBot, failure" poster="media/policy-eval/failure.jpg" src="media/policy-eval/failure.mp4"></video></div><div class="panel-labels"><span>Real robot</span><span class="is-ours">AnyBot</span></div><p class="threeup-cap">Failure in both the recording and the rollout</p></div></div>
+  <p class="table-lead">Task: Put the food on the plate.</p>
+</div></section>
+<section id="transfer"><div class="wide">
+  <p class="eyebrow">Results · Cross-embodiment transfer</p><h2>Transferring demonstrations across robots</h2>
+  <p class="prose">A robot-reference image specifies the target embodiment, while the scene and motion follow the source video.</p>
+  <div class="clip-grid two-col" id="pairs"><div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="AgiBot G1 → two ARX-X5 arms" poster="media/transfer/agibot-g1-to-two-arx-x5-arms.jpg" src="media/transfer/agibot-g1-to-two-arx-x5-arms.mp4"></video></div><div class="panel-labels"><span>Source: AgiBot G1</span><span class="is-ours">AnyBot: two ARX-X5 arms</span></div></div>
+<div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Genie-1 → ARX Lift-2" poster="media/transfer/genie-1-to-arx-lift-2.jpg" src="media/transfer/genie-1-to-arx-lift-2.mp4"></video></div><div class="panel-labels"><span>Source: Genie-1</span><span class="is-ours">AnyBot: ARX Lift-2</span></div></div>
+<div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Franka → UR10e" poster="media/transfer/franka-to-ur10e.jpg" src="media/transfer/franka-to-ur10e.mp4"></video></div><div class="panel-labels"><span>Source: Franka</span><span class="is-ours">AnyBot: UR10e</span></div></div>
+<div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Franka → Flexiv Rizon 4" poster="media/transfer/franka-to-flexiv-rizon-4.jpg" src="media/transfer/franka-to-flexiv-rizon-4.mp4"></video></div><div class="panel-labels"><span>Source: Franka</span><span class="is-ours">AnyBot: Flexiv Rizon 4</span></div></div>
+<div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="KUKA iiwa → xArm 7" poster="media/transfer/kuka-iiwa-to-xarm-7.jpg" src="media/transfer/kuka-iiwa-to-xarm-7.mp4"></video></div><div class="panel-labels"><span>Source: KUKA iiwa</span><span class="is-ours">AnyBot: xArm 7</span></div></div>
+<div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Flexiv Rizon 4 → Franka" poster="media/transfer/flexiv-rizon-4-to-franka.jpg" src="media/transfer/flexiv-rizon-4-to-franka.mp4"></video></div><div class="panel-labels"><span>Source: Flexiv Rizon 4</span><span class="is-ours">AnyBot: Franka</span></div></div>
+<div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="KUKA iiwa → Kinova Gen3" poster="media/transfer/kuka-iiwa-to-kinova-gen3.jpg" src="media/transfer/kuka-iiwa-to-kinova-gen3.mp4"></video></div><div class="panel-labels"><span>Source: KUKA iiwa</span><span class="is-ours">AnyBot: Kinova Gen3</span></div></div>
+<div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Franka → Sawyer" poster="media/transfer/franka-to-sawyer.jpg" src="media/transfer/franka-to-sawyer.mp4"></video></div><div class="panel-labels"><span>Source: Franka</span><span class="is-ours">AnyBot: Sawyer</span></div></div></div>
+  <h3>One demonstration, different robots</h3>
+  <p class="prose">The same end-effector actions drive every robot, and a reference image specifies which one is generated.</p>
+  <div class="clip-grid is-wide" id="multi"><div class="clip-scroll"><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Franka source, UR5e, Sawyer, xArm 7, Kinova Gen3, Flexiv Rizon 4" poster="media/transfer/one-demo-five-robots.jpg" src="media/transfer/one-demo-five-robots.mp4"></video></div><div class="panel-labels"><span>Source: Franka</span><span class="is-ours"><img loading="lazy" src="media/references/ur5e.png" alt="">UR5e</span><span class="is-ours"><img loading="lazy" src="media/references/sawyer.png" alt="">Sawyer</span><span class="is-ours"><img loading="lazy" src="media/references/xarm7.png" alt="">xArm 7</span><span class="is-ours"><img loading="lazy" src="media/references/gen3.png" alt="">Kinova Gen3</span><span class="is-ours"><img loading="lazy" src="media/references/rizon4.png" alt="">Flexiv Rizon 4</span></div></div></div>
+  <h3>Comparison with other embodied world models</h3>
+  <div class="clip-grid is-wide" id="transfers"><div class="clip-scroll"><div class="panel-labels"><span>Source</span><span>Reference</span><span class="is-ours">AnyBot</span><span>OSCAR</span><span>VACE-Fun</span><span>DreamDojo-2B</span><span>DreamDojo-14B</span><span>CLAP</span></div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Franka → Flexiv Rizon 4: source, reference, AnyBot, OSCAR, VACE-Fun, DreamDojo-2B, DreamDojo-14B, CLAP" poster="media/comparisons/franka-to-flexiv-rizon-4.jpg" src="media/comparisons/franka-to-flexiv-rizon-4.mp4"></video></div><p class="threeup-cap">Franka → Flexiv Rizon 4</p>
+<div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Genie-1 → Lift-2: source, reference, AnyBot, OSCAR, VACE-Fun, DreamDojo-2B, DreamDojo-14B, CLAP" poster="media/comparisons/genie-1-to-lift-2.jpg" src="media/comparisons/genie-1-to-lift-2.mp4"></video></div><p class="threeup-cap">Genie-1 → Lift-2</p></div></div>
+</div></section>
+<section id="policy-learning"><div class="wide">
+  <p class="eyebrow">Results · Policy learning</p><h2>Policy learning from generated demonstrations</h2>
+  <p class="prose">On RoboTwin 2.0, we transfer Aloha-AgileX demonstrations to UR5, ARX-X5 and Franka, and train policies on the generated videos with the source end-effector trajectories as action labels.</p>
+  <div class="policy-flow" id="randomized">
+    <div class="flow-col"><p class="flow-head">Source demos: Aloha-AgileX</p><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Aloha-AgileX source demonstrations in clean and randomized scenes" poster="media/policy-learning/source-demos.jpg" src="media/policy-learning/source-demos.mp4"></video></div><p class="threeup-cap">Clean and randomized scenes</p></div>
+    <svg class="flow-arrow" viewBox="0 0 40 20" aria-hidden="true"><path d="M1 10h34M27 3l9 7-9 7"/></svg>
+    <div class="flow-col flow-robots"><p class="flow-head is-ours">Generated demos</p><div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Generated UR5 demonstration" poster="media/policy-learning/generated-ur5.jpg" src="media/policy-learning/generated-ur5.mp4"></video></div><p class="threeup-cap">UR5</p></div><div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Generated ARX-X5 demonstration" poster="media/policy-learning/generated-arx-x5.jpg" src="media/policy-learning/generated-arx-x5.mp4"></video></div><p class="threeup-cap">ARX-X5</p></div><div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Generated Franka demonstration" poster="media/policy-learning/generated-franka.jpg" src="media/policy-learning/generated-franka.mp4"></video></div><p class="threeup-cap">Franka</p></div></div>
+    <svg class="flow-arrow" viewBox="0 0 40 20" aria-hidden="true"><path d="M1 10h34M27 3l9 7-9 7"/></svg>
+    <div class="flow-col"><p class="flow-head">π<sub>0</sub> success rate on the new robots</p>
+      <div class="rate-chart" role="img" aria-label="Average π0 success rate on UR5, ARX-X5 and Franka. Clean scenes: 3.3% with source demos only, 53.4% with AnyBot demos added. Randomized scenes: 3.1% with source demos only, 49.3% with AnyBot demos added."><div class="rate-groups" aria-hidden="true"><div class="rate-group"><div class="rate-bars"><div class="rate-bar" style="--rate:3.3"><span class="rate-value" data-rate="3.3">3.3%</span><i></i></div><div class="rate-bar is-ours" style="--rate:53.4"><span class="rate-value" data-rate="53.4">53.4%</span><i></i></div></div><p>Clean scenes</p></div><div class="rate-group"><div class="rate-bars"><div class="rate-bar" style="--rate:3.1"><span class="rate-value" data-rate="3.1">3.1%</span><i></i></div><div class="rate-bar is-ours" style="--rate:49.3"><span class="rate-value" data-rate="49.3">49.3%</span><i></i></div></div><p>Randomized scenes</p></div></div>
+      <p class="rate-legend" aria-hidden="true"><span>Source demos only</span><span class="is-ours">+ AnyBot demos</span></p></div>
+      <p class="threeup-cap">Average over UR5, ARX-X5 and Franka</p></div>
+  </div>
+</div></section>
+<section id="method"><div class="wide">
+  <p class="eyebrow">Method</p><h2>How AnyBot works</h2>
+  <figure class="figure diagram"><a class="figure-stage" href="assets/figures/overview.jpg"><img loading="lazy" src="assets/figures/overview.jpg" alt="The cross-embodiment data engine and the AnyBot architecture."></a></figure>
+  <div class="contribs" id="interface"><div class="contrib"><span class="num">01</span><h3>Disentangled scene, action and identity</h3><p>A scene observation, an end-effector action and a robot-reference image jointly guide generation, each controlling one factor.</p></div><div class="contrib"><span class="num">02</span><h3>Shared end-effector action interface</h3><p>Rendered end-effector poses represent actions identically for every robot, so one demonstration can drive any target embodiment.</p></div><div class="contrib"><span class="num">03</span><h3>Cross-embodiment supervision</h3><p>Paired videos of different robots performing the same action in the same scene teach the model to follow the reference.</p></div></div>
+  <h3 id="engine">Cross-embodiment data engine</h3>
+  <p class="prose">We construct cross-embodiment pairs by replacing the robot in a source video while preserving the scene and interaction. Action-aligned embodiment editing renders the reference robot in the source arm configuration.</p>
+  <div class="clip-grid is-wide" id="alignment"><div class="clip-scroll"><div class="align-head"><span>Source</span><span class="group">Unaligned</span><span class="group is-ours">Action-aligned</span><span>Reference</span><span>Edited video</span><span>Reference</span><span>Edited video</span></div><div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="AgiBot G1 → Lift-2: source, unaligned reference and edit, action-aligned reference and edit" poster="media/alignment/lift-2.jpg" src="media/alignment/lift-2.mp4"></video></div><p class="threeup-cap">AgiBot G1 → Lift-2</p>
+<div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="AgiBot G1 → Two UR5 arms: source, unaligned reference and edit, action-aligned reference and edit" poster="media/alignment/ur5.jpg" src="media/alignment/ur5.mp4"></video></div><p class="threeup-cap">AgiBot G1 → Two UR5 arms</p>
+<div class="threeup-vid"><video data-autoplay muted controls playsinline loop preload="none" aria-label="Flexiv Rizon 4 → xArm 7: source, unaligned reference and edit, action-aligned reference and edit" poster="media/alignment/xarm-7.jpg" src="media/alignment/xarm-7.mp4"></video></div><p class="threeup-cap">Flexiv Rizon 4 → xArm 7</p></div></div>
+</div></section>
+<section id="data"><div class="wide"><p class="eyebrow">Training data</p><h2>Real, simulated and cross-embodiment data</h2>
+  <div class="statline"><div><div class="stat-num">3.6K h</div><div class="stat-cap">curated robot video</div></div><div><div class="stat-num">5</div><div class="stat-cap">real and simulated data sources</div></div><div><div class="stat-num">162.8 h</div><div class="stat-cap">VLM-verified cross-embodiment pairs</div></div></div>
+  <figure class="data-chart" aria-label="Training data by source, in hours"><figcaption><span>Real</span><span class="is-sim">Simulated</span></figcaption><ul><li style="--share:1.0000"><span>AgiBot World</span><i></i><b>1,895 h</b></li><li class="is-sim" style="--share:0.5979"><span>InternData-A1</span><i></i><b>1,133 h</b></li><li class="is-sim" style="--share:0.1204"><span>RoboTwin 2.0</span><i></i><b>228 h</b></li><li style="--share:0.1030"><span>DROID</span><i></i><b>195 h</b></li><li style="--share:0.0772"><span>RH20T</span><i></i><b>146 h</b></li></ul></figure>
+</div></section>
+<section id="citation"><div class="wide"><h2>Citation</h2>
+<div class="bibtex"><pre id="bibtex-src">@misc{li2026anybot,
+  title         = {AnyBot: Any Robot, Any Action in One Embodied World Model},
+  author        = {Yuelei Li and Mengying Lin and Yihan Hu and Wei Zhan},
+  year          = {2026},
+  url           = {https://anybot-applied.github.io/},
+}</pre></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wide">
+    <div class="foot-grid">
+      <div>
+        <a class="brand-mark" href="#top"><span class="brand-word">AnyBot</span></a>
+        <p class="muted" style="max-width:32ch">A general cross-embodiment world model.</p>
+      </div>
+      <nav>
+        <a href="#overview">Overview</a> ·
+        <a href="#results">Results</a> ·
+        <a href="#citation">Citation</a> ·
+        <a href="https://www.appliedintuition.com" target="_blank" rel="noopener">Applied Intuition ↗</a>
+      </nav>
+    </div>
+    <p class="copyright">© 2026 Applied Intuition.</p>
+  </div>
+</footer>
+
+<script src="assets/js/anybot.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

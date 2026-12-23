@@ -81,10 +81,12 @@ html:not(.js) :is(#bibtex-btn,.nav-toggle) { display:none; }
 .rate-chart { font-family:var(--font-sans); }
 .rate-groups { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-2); }
 .rate-group p { font-size:var(--fs-meta); text-align:center; margin:var(--space-1) 0 0; }
-.rate-bars { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-1); align-items:end; height:18rem; border-bottom:1px solid var(--series-3); }
+.rate-policy + .rate-policy { margin-top:var(--space-2); }
+.rate-chart .rate-name { font-size:var(--fs-lead); font-weight:600; text-align:center; margin:0; }
+.rate-bars { display:grid; grid-template-columns:1fr 1fr; gap:var(--space-1); align-items:end; height:10rem; border-bottom:1px solid var(--series-3); }
 .rate-bar { display:flex; flex-direction:column; justify-content:flex-end; height:100%; text-align:center; }
 .rate-value { font-size:var(--fs-meta); font-weight:600; font-variant-numeric:tabular-nums; color:var(--series-2); margin-bottom:4px; }
-.rate-bar i { display:block; height:calc(var(--rate) / 60 * 100% - 4px); background:var(--series-4); transform-origin:bottom; }
+.rate-bar i { display:block; flex-shrink:0; height:calc(var(--rate) / 72 * 100%); background:var(--series-4); transform-origin:bottom; }
 .rate-bar.is-ours .rate-value { font-size:var(--fs-h3); color:var(--blue-dark); }
 .rate-bar.is-ours i { background:var(--blue); }
 .rate-chart.is-waiting i { height:0; }
